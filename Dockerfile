@@ -51,6 +51,9 @@ RUN ls -la node_modules/.bin/ && \
     && npm prune --production \
     && npm cache clean --force
 
+# Prepare laravel storage
+RUN php artisan storage:link
+
 # Set proper permissions
 RUN chown -R www-data:www-data /var/www/html
 ENV APP_ENV=production
